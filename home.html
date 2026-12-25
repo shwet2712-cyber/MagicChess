@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MagicChess</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #151922;
+            color: white;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 30px;
+            background: #202735;
+        }
+
+        header h1 {
+            color: #f0c75e;
+            margin: 0;
+        }
+
+        .signup {
+            background: #f0c75e;
+            color: #151922;
+            padding: 10px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 35px;
+            padding: 20px;
+            background: #252f40;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 17px;
+        }
+
+        nav a:hover {
+            color: #f0c75e;
+        }
+
+        main {
+            padding: 30px;
+        }
+
+        h2 {
+            color: #f0c75e;
+        }
+
+        .games {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .game-card {
+            background: #252f40;
+            padding: 25px;
+            border-radius: 12px;
+            min-height: 100px;
+        }
+
+        .game-card p {
+            color: #b8c0ce;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>♟ MagicChess</h1>
+    <a href="signup.html" class="signup" id="signup">
+        Sign Up
+    </a>
+</header>
+
+<nav>
+    <a href="play.html">Play</a>
+    <a href="puzzles.html">Puzzles</a>
+    <a href="learn.html">Learn</a>
+    <a href="workouts.html">Workouts</a>
+</nav>
+
+<main>
+
+    <h2>Your Games</h2>
+    <div class="games">
+        <div class="game-card">
+            <h3>Your Games</h3>
+            <p>Your personal chess games will appear here.</p>
+        </div>
+    </div>
+
+    <h2>Other Players' Games</h2>
+    <div class="games">
+        <div class="game-card">
+            <h3>Community Games</h3>
+            <p>Explore games played by other chess players.</p>
+        </div>
+    </div>
+
+</main>
+
+<script>
+    // Temporary sign-in status.
+    // Connect this to real authentication later.
+    const isSignedIn = false;
+
+    if (isSignedIn) {
+        document.getElementById("signup").style.display = "none";
+    }
+</script>
+
+</body>
+</html>
