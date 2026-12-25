@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MagicChess - Sign Up</title>
+
+    <style>
+        body {
+            background: #151922;
+            color: white;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .signup-box {
+            background: #202735;
+            padding: 35px;
+            border-radius: 15px;
+            width: 280px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #f0c75e;
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 7px;
+            background: #303b4d;
+            color: white;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            background: #f0c75e;
+            color: #151922;
+            border: none;
+            border-radius: 7px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="signup-box">
+
+    <h1>♟ MagicChess</h1>
+    <h2>Sign up</h2>
+
+    <form id="signupForm">
+        <input
+            type="text"
+            placeholder="Username"
+            required
+        >
+
+        <input
+            type="email"
+            placeholder="Email"
+            required
+        >
+
+        <button type="submit">Sign up</button>
+    </form>
+
+</div>
+
+<script>
+    document.getElementById("signupForm")
+    .addEventListener("submit", function(event) {
+        event.preventDefault();
+        window.location.href = "home.html";
+    });
+</script>
+
+</body>
+</html>
