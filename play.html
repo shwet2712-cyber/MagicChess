@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MagicChess - Play</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #151922;
+            color: white;
+            text-align: center;
+        }
+
+        header {
+            padding: 25px;
+            background: #202735;
+        }
+
+        header h1 {
+            color: #f0c75e;
+            margin: 0;
+        }
+
+        main {
+            padding: 40px 20px;
+        }
+
+        h2 {
+            color: #f0c75e;
+            margin-bottom: 30px;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .option {
+            background: #252f40;
+            padding: 30px 15px;
+            border-radius: 12px;
+            color: white;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .option:hover {
+            background: #f0c75e;
+            color: #151922;
+            transform: translateY(-4px);
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 35px;
+            color: #f0c75e;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>♟ MagicChess</h1>
+</header>
+
+<main>
+
+    <h2>Choose Your Game</h2>
+
+    <div class="options">
+
+        <a href="online.html" class="option">
+            🌐 Play Online
+        </a>
+
+        <a href="friend.html" class="option">
+            👥 Challenge a Friend
+        </a>
+
+        <a href="computer.html" class="option">
+            🤖 Play Computer
+        </a>
+
+        <a href="tournaments.html" class="option">
+            🏆 Tournaments
+        </a>
+
+    </div>
+
+    <a href="home.html" class="back">
+        ← Back to Home
+    </a>
+
+</main>
+
+</body>
+</html>
