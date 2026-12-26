@@ -6,9 +6,29 @@
         <div class="board" id="board"></div>
 
         <div class="game-controls">
-            <button class="start" onclick="startGame()">
-                START GAME
-            </button>
+            <button class="start" onclick="showClockOptions()">
+    START GAME
+</button>
+
+<div id="clockSelection" style="display:none;">
+    <h3>Choose Clock Time</h3>
+
+    <div class="clock-options">
+        <button onclick="selectClock('1+0')">1+0</button>
+        <button onclick="selectClock('1+2')">1+2</button>
+        <button onclick="selectClock('2+0')">2+0</button>
+        <button onclick="selectClock('3+2')">3+2</button>
+        <button onclick="selectClock('3+5')">3+5</button>
+        <button onclick="selectClock('5+0')">5+0</button>
+        <button onclick="selectClock('5+5')">5+5</button>
+        <button onclick="selectClock('10+0')">10+0</button>
+        <button onclick="selectClock('10+5')">10+5</button>
+        <button onclick="selectClock('30+0')">30+0</button>
+        <button onclick="selectClock('30+20')">30+20</button>
+        <button onclick="selectClock('60+30')">1 hour+30</button>
+        <button onclick="selectClock('180+0')">3 hours+0</button>
+    </div>
+</div>
         </div>
 
     </div>
