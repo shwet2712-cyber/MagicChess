@@ -10,6 +10,13 @@
 <body>
 
     <h1>♟ MagicChess</h1>
+    <h1>♟ MagicChess</h1>
+
+<!-- BLACK PLAYER -->
+<section class="player-info black-player">
+    <span id="black-username">Black Player</span>
+    <div class="chess-clock" id="black-clock">10:00</div>
+</section>
 
     <main class="game-layout">
 
@@ -69,6 +76,12 @@
             </table>
 
         </section>
+        <!-- WHITE PLAYER -->
+<section class="player-info white-player">
+    <span id="white-username">White Player</span>
+    <div class="chess-clock" id="white-clock">10:00</div>
+</section>
+        
 
         <!-- GAME SIDEBAR -->
         <aside class="game-sidebar">
@@ -98,6 +111,83 @@
         </aside>
 
     </main>
+<script>
 
+// TIME CONTROL SETTINGS
+let whiteTime = 600;
+let blackTime = 600;
+let increment = 0;
+
+// GAME SETTINGS
+let currentTurn = "white";
+let clockRunning = false;
+let clockInterval = null;
+
+// DISPLAY TIME
+function formatTime(seconds) {
+    let minutes = Math.floor(seconds / 60);
+    let remainingSeconds = seconds % 60;
+
+    return String(minutes).padStart(2, "0") + ":" +
+           String(remainingSeconds).padStart(2, "0");
+}
+
+// UPDATE CLOCK DISPLAY
+function updateClocks() {
+    document.getElementById("white-clock").textContent =
+        formatTime(whiteTime);
+
+    document.getElementById("black-clock").textContent =
+        formatTime(blackTime);
+}
+
+// START GAME CLOCK
+function startClock() {
+    if (clockRunning) return;
+
+    clockRunning = true;
+
+    clockInterval = setInterval(() => {
+
+        if (currentTurn === "white") {
+            whiteTime--;
+        } else {
+            blackTime--;
+        }
+
+        updateClocks();
+
+        if (whiteTime <= 0 || blackTime <= 0) {
+            clearInterval(clockInterval);
+            clockRunning = false;
+
+            alert(
+                whiteTime <= 0
+                ? "Black wins on time!"
+                : "White wins on time!"
+            );
+        }
+
+    }, 1000);
+}
+
+// SWITCH TURNS
+function switchClock() {
+    if (!clockRunning) return;
+
+    if (currentTurn === "white") {
+        whiteTime += increment;
+        currentTurn = "black";
+    } else {
+        blackTime += increment;
+        currentTurn = "white";
+    }
+
+    updateClocks();
+}
+
+updateClocks();
+
+</script>
 </body>
 </html>
