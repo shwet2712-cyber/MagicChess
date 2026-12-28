@@ -287,10 +287,50 @@ function pseudoMoves(r,c) {
         }
     }
 
-    if(p==="k") {
-        for(let dr=-1;dr<=1;dr++)
-            for(let dc=-1;dc<=1;dc++)
-                if(dr||dc) add(r+dr,c+dc);
+    
+if(p==="k") {
+    // Normal king moves
+    for(let dr=-1;dr<=1;dr++)
+        for(let dc=-1;dc<=1;dc++)
+            if(dr||dc) add(r+dr,c+dc);
+
+    // CASTLING VALIDATION
+    const home = own==="w" ? 7 : 0;
+    const enemy = own==="w" ? "b" : "w";
+
+    if(r===home && c===4 && !inCheck(own)) {
+
+        // KINGSIDE CASTLING
+        const kingRight = own==="w" ? "K" : "k";
+
+        if(
+            castling.includes(kingRight) &&
+            board[home][7]===(own==="w"?"R":"r") &&
+            !board[home][5] &&
+            !board[home][6] &&
+            !attacked(home,5,enemy) &&
+            !attacked(home,6,enemy)
+        ) {
+            moves.push([home,6]);
+        }
+
+        // QUEENSIDE CASTLING
+        const queenRight = own==="w" ? "Q" : "q";
+
+        if(
+            castling.includes(queenRight) &&
+            board[home][0]===(own==="w"?"R":"r") &&
+            !board[home][1] &&
+            !board[home][2] &&
+            !board[home][3] &&
+            !attacked(home,3,enemy) &&
+            !attacked(home,2,enemy)
+        ) {
+            moves.push([home,2]);
+        }
+    }
+}
+
     }
 
     return moves;
@@ -445,7 +485,16 @@ function legalMoves(r,c) {
         const piece=board[r][c];
 
         board[nr][nc]=piece;
-        board[r][c]="";
+board[r][c]="";
+
+// Simulate rook movement during castling
+if(piece.toLowerCase()==="k" && Math.abs(nc-c)===2) {
+    const rookCol = nc>c ? 7 : 0;
+    const newRookCol = nc>c ? nc-1 : nc+1;
+
+    board[r][newRookCol]=board[r][rookCol];
+    board[r][rookCol]="";
+}
 
         if(piece.toLowerCase()==="p" &&
            c!==nc && !old[nr][nc]) board[r][nc]="";
